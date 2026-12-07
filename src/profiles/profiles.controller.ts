@@ -1,5 +1,6 @@
-import { Controller, Get, Query, Param, Post, Body, Put } from '@nestjs/common';
+import { Controller, Get, Query, Param, Post, Body, Put, Delete, HttpCode, HttpStatus } from '@nestjs/common';
 import { CreateProfileDto } from './dto/create-profile.dto.js';
+import { UpdateProfileDto } from './dto/update-profile.dto.js';
 
 @Controller('profiles')
 export class ProfilesController {
@@ -8,21 +9,27 @@ export class ProfilesController {
         return [{ location }];
     }
     @Get(':id')
-    findOne(@Param('id') id: number){
+    findOne(@Param('id') id: string) {
         return { id };
     }
     @Post()
-    createProfile(@Body() createProfileDto: CreateProfileDto){
+    createProfile(@Body() createProfileDto: CreateProfileDto) {
         return { 
             name: createProfileDto.name,
             description: createProfileDto.description,
          }
     }
-    @Put()
-    updateProfile(@Body() updateProfileDto: UpdateProfileDto){
+    @Put(':id')
+    updateProfile(
+        @Param('id') id: string,
+        @Body() updateProfileDto: UpdateProfileDto
+    ) {
         return {
-            name: updateProfileDto.name,
-            description: updateProfileDto.description,
+            id,
+            ...updateProfileDto,
         }
     }
+    @Delete(':id')
+    @HttpCode(HttpStatus.NO_CONTENT)
+    remove(@Param('id') id: string) {}
 }
