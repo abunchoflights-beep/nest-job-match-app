@@ -1,12 +1,14 @@
 import { Controller, Get, Query, Param, Post, Body, Put, Delete, HttpCode, HttpStatus } from '@nestjs/common';
 import { CreateProfileDto } from './dto/create-profile.dto.js';
 import { UpdateProfileDto } from './dto/update-profile.dto.js';
+import { ProfilesService } from './profiles.service.js'
 
 @Controller('profiles')
 export class ProfilesController {
+    constructor(private profilesService: ProfilesService){}
     @Get()
-    findAll(@Query('location') location: string){
-        return [{ location }];
+    findAll(){
+        return this.profilesService.findAll();
     }
     @Get(':id')
     findOne(@Param('id') id: string) {

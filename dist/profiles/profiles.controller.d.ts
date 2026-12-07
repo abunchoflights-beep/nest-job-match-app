@@ -1,8 +1,13 @@
 import { CreateProfileDto } from './dto/create-profile.dto.js';
 import { UpdateProfileDto } from './dto/update-profile.dto.js';
+import { ProfilesService } from './profiles.service.js';
 export declare class ProfilesController {
-    findAll(location: string): {
-        location: string;
+    private profilesService;
+    constructor(profilesService: ProfilesService);
+    findAll(): {
+        id: `${string}-${string}-${string}-${string}-${string}`;
+        name: string;
+        description: string;
     }[];
     findOne(id: string): {
         id: string;
