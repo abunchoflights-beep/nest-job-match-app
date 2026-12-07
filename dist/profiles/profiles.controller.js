@@ -10,7 +10,8 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-import { Controller, Get, Query, Param, Post, Body } from '@nestjs/common';
+var _a;
+import { Controller, Get, Query, Param, Post, Body, Put } from '@nestjs/common';
 import { CreateProfileDto } from './dto/create-profile.dto.js';
 let ProfilesController = class ProfilesController {
     findAll(location) {
@@ -19,10 +20,16 @@ let ProfilesController = class ProfilesController {
     findOne(id) {
         return { id };
     }
-    create(CreateProfileDto) {
+    createProfile(createProfileDto) {
         return {
-            name: CreateProfileDto.name,
-            description: CreateProfileDto.description,
+            name: createProfileDto.name,
+            description: createProfileDto.description,
+        };
+    }
+    updateProfile(updateProfileDto) {
+        return {
+            name: updateProfileDto.name,
+            description: updateProfileDto.description,
         };
     }
 };
@@ -41,12 +48,19 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], ProfilesController.prototype, "findOne", null);
 __decorate([
-    Post,
+    Post(),
     __param(0, Body()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [CreateProfileDto]),
     __metadata("design:returntype", void 0)
-], ProfilesController.prototype, "create", null);
+], ProfilesController.prototype, "createProfile", null);
+__decorate([
+    Put(),
+    __param(0, Body()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [typeof (_a = typeof UpdateProfileDto !== "undefined" && UpdateProfileDto) === "function" ? _a : Object]),
+    __metadata("design:returntype", void 0)
+], ProfilesController.prototype, "updateProfile", null);
 ProfilesController = __decorate([
     Controller('profiles')
 ], ProfilesController);

@@ -6,8 +6,12 @@ export declare class ProfilesController {
     findOne(id: number): {
         id: number;
     };
-    create(CreateProfileDto: CreateProfileDto): {
+    createProfile(createProfileDto: CreateProfileDto): {
         name: string;
         description: string;
+    };
+    updateProfile(updateProfileDto: UpdateProfileDto): {
+        name: any;
+        description: any;
     };
 }

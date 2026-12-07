@@ -1,5 +1,5 @@
-import { Controller, Get, Query, Param, Post, Body } from '@nestjs/common';
-import { CreateProfileDto } from './dto/create-profile.dto.js'
+import { Controller, Get, Query, Param, Post, Body, Put } from '@nestjs/common';
+import { CreateProfileDto } from './dto/create-profile.dto.js';
 
 @Controller('profiles')
 export class ProfilesController {
@@ -11,11 +11,18 @@ export class ProfilesController {
     findOne(@Param('id') id: number){
         return { id };
     }
-    @Post
-    create(@Body() CreateProfileDto: CreateProfileDto){
+    @Post()
+    createProfile(@Body() createProfileDto: CreateProfileDto){
+        return { 
+            name: createProfileDto.name,
+            description: createProfileDto.description,
+         }
+    }
+    @Put()
+    updateProfile(@Body() updateProfileDto: UpdateProfileDto){
         return {
-            name: CreateProfileDto.name,
-            description: CreateProfileDto.description,
+            name: updateProfileDto.name,
+            description: updateProfileDto.description,
         }
     }
 }
