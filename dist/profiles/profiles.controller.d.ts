@@ -9,17 +9,12 @@ export declare class ProfilesController {
         name: string;
         description: string;
     }[];
-    findOne(id: string): {
-        id: string;
-    };
+    findOne(id: string): void;
     createProfile(createProfileDto: CreateProfileDto): {
         name: string;
         description: string;
+        id: `${string}-${string}-${string}-${string}-${string}`;
     };
-    updateProfile(id: string, updateProfileDto: UpdateProfileDto): {
-        name: string;
-        description: string;
-        id: string;
-    };
+    updateProfile(id: string, updateProfileDto: UpdateProfileDto): {};
     remove(id: string): void;
 }

@@ -10,7 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-import { Controller, Get, Param, Post, Body, Put, Delete, HttpCode, HttpStatus } from '@nestjs/common';
+import { Controller, Get, Param, Post, Body, Put, Delete, HttpCode, HttpStatus, NotFoundException } from '@nestjs/common';
 import { CreateProfileDto } from './dto/create-profile.dto.js';
 import { UpdateProfileDto } from './dto/update-profile.dto.js';
 import { ProfilesService } from './profiles.service.js';
@@ -23,21 +23,17 @@ let ProfilesController = class ProfilesController {
         return this.profilesService.findAll();
     }
     findOne(id) {
-        return { id };
+        throw new NotFoundException();
     }
     createProfile(createProfileDto) {
-        return {
-            name: createProfileDto.name,
-            description: createProfileDto.description,
-        };
+        return this.profilesService.createProfile(createProfileDto);
     }
     updateProfile(id, updateProfileDto) {
-        return {
-            id,
-            ...updateProfileDto,
-        };
+        return this.profilesService.updateProfile(id, updateProfileDto);
     }
-    remove(id) { }
+    remove(id) {
+        return this.profilesService.deleteProfile(id);
+    }
 };
 __decorate([
     Get(),
@@ -69,7 +65,7 @@ __decorate([
 ], ProfilesController.prototype, "updateProfile", null);
 __decorate([
     Delete(':id'),
-    HttpCode(HttpStatus.NO_CONTENT),
+    HttpCode(HttpStatus.OK),
     __param(0, Param('id')),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),

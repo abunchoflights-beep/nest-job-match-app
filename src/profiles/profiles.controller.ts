@@ -1,4 +1,4 @@
-import { Controller, Get, Query, Param, Post, Body, Put, Delete, HttpCode, HttpStatus } from '@nestjs/common';
+import { Controller, Get, Query, Param, Post, Body, Put, Delete, HttpCode, HttpStatus, NotFoundException } from '@nestjs/common';
 import { CreateProfileDto } from './dto/create-profile.dto.js';
 import { UpdateProfileDto } from './dto/update-profile.dto.js';
 import { ProfilesService } from './profiles.service.js'
@@ -12,26 +12,23 @@ export class ProfilesController {
     }
     @Get(':id')
     findOne(@Param('id') id: string) {
-        return { id };
+        // return this.profilesService.findOne(id);
+        throw new NotFoundException();
     }
     @Post()
     createProfile(@Body() createProfileDto: CreateProfileDto) {
-        return { 
-            name: createProfileDto.name,
-            description: createProfileDto.description,
-         }
+        return this.profilesService.createProfile(createProfileDto);
     }
     @Put(':id')
     updateProfile(
         @Param('id') id: string,
         @Body() updateProfileDto: UpdateProfileDto
     ) {
-        return {
-            id,
-            ...updateProfileDto,
-        }
+        return this.profilesService.updateProfile(id, updateProfileDto);
     }
     @Delete(':id')
-    @HttpCode(HttpStatus.NO_CONTENT)
-    remove(@Param('id') id: string) {}
+    @HttpCode(HttpStatus.OK)
+    remove(@Param('id') id: string) {
+        return this.profilesService.deleteProfile(id);
+    }
 }
