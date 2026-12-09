@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import type { CreateProfileDto } from './dto/create-profile.dto.js';
 import type { UpdateProfileDto } from './dto/update-profile.dto.js';
@@ -21,7 +21,9 @@ export class ProfilesService {
         return this.profiles;
     }
     findOne(id: string) {
-        return this.profiles.find(profile => profile.id === id);
+        const matchingProfile = this.profiles.find(profile => profile.id === id);
+        if(!matchingProfile) throw new NotFoundException(`Id ${id} not found`);
+        return matchingProfile;
     }
     createProfile(createProfileDto: CreateProfileDto) {
         const createdProfile = {
