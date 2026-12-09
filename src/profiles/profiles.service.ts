@@ -22,7 +22,9 @@ export class ProfilesService {
     }
     findOne(id: string) {
         const matchingProfile = this.profiles.find(profile => profile.id === id);
-        if(!matchingProfile) throw new NotFoundException(`Id ${id} not found`);
+        if(!matchingProfile) {
+            throw new NotFoundException(`Id ${id} not found`);
+        } 
         return matchingProfile;
     }
     createProfile(createProfileDto: CreateProfileDto) {

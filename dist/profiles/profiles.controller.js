@@ -10,7 +10,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-import { Controller, Get, Param, Post, Body, Put, Delete, HttpCode, HttpStatus, NotFoundException } from '@nestjs/common';
+import { Controller, Get, Param, Post, Body, Put, Delete, HttpCode, HttpStatus } from '@nestjs/common';
 import { CreateProfileDto } from './dto/create-profile.dto.js';
 import { UpdateProfileDto } from './dto/update-profile.dto.js';
 import { ProfilesService } from './profiles.service.js';
@@ -23,7 +23,7 @@ let ProfilesController = class ProfilesController {
         return this.profilesService.findAll();
     }
     findOne(id) {
-        throw new NotFoundException();
+        return this.profilesService.findOne(id);
     }
     createProfile(createProfileDto) {
         return this.profilesService.createProfile(createProfileDto);

@@ -12,8 +12,7 @@ export class ProfilesController {
     }
     @Get(':id')
     findOne(@Param('id') id: string) {
-        // return this.profilesService.findOne(id);
-        throw new NotFoundException();
+        return this.profilesService.findOne(id);
     }
     @Post()
     createProfile(@Body() createProfileDto: CreateProfileDto) {

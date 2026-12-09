@@ -11,7 +11,7 @@ export declare class ProfilesService {
         id: `${string}-${string}-${string}-${string}-${string}`;
         name: string;
         description: string;
-    } | undefined;
+    };
     createProfile(createProfileDto: CreateProfileDto): {
         name: string;
         description: string;
